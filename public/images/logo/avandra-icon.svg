@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" role="img" aria-label="Avandra Technologies Icon">
+  <defs>
+    <mask id="avandra-center-gap">
+      <rect x="-10" y="-10" width="120" height="120" fill="white" />
+      <circle cx="50" cy="50" r="9.6" fill="black" />
+    </mask>
+  </defs>
+  <g mask="url(#avandra-center-gap)">
+    <path d="M50 47 C33 35 32 12 46 -3 C48.5 -5.5 51.5 -5.5 54 -3 C68 12 67 35 50 47 Z" fill="#E5202B" transform="rotate(-45 50 50)" />
+    <path d="M50 47 C33 35 32 12 46 -3 C48.5 -5.5 51.5 -5.5 54 -3 C68 12 67 35 50 47 Z" fill="#0A9BFF" transform="rotate(45 50 50)" />
+    <path d="M50 47 C33 35 32 12 46 -3 C48.5 -5.5 51.5 -5.5 54 -3 C68 12 67 35 50 47 Z" fill="#E5202B" transform="rotate(135 50 50)" />
+    <path d="M50 47 C33 35 32 12 46 -3 C48.5 -5.5 51.5 -5.5 54 -3 C68 12 67 35 50 47 Z" fill="#0A9BFF" transform="rotate(-135 50 50)" />
+  </g>
+  <circle cx="50" cy="50" r="7.5" fill="#0A2540" />
+</svg>

@@ -1,0 +1,98 @@
+@import "tailwindcss";
+@import "./variables.css";
+
+@layer base {
+  html {
+    font-family: var(--font-brand);
+    scroll-behavior: smooth;
+    color: var(--brand-grey);
+    background-color: var(--brand-white);
+  }
+
+  body {
+    font-family: var(--font-brand);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--brand-navy);
+    font-family: var(--font-brand);
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Subtle entrance & scroll-reveal animations */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-hero-in {
+  animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-in-delay-1 {
+  animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+}
+
+.animate-hero-in-delay-2 {
+  animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+.animate-hero-in-delay-3 {
+  animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-hero-in,
+  .animate-hero-in-delay-1,
+  .animate-hero-in-delay-2,
+  .animate-hero-in-delay-3,
+  .animate-float-slow {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

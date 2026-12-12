@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#F5F8FC" />
+  <rect x="64" y="48" width="672" height="404" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" />
+  <!-- Header -->
+  <rect x="96" y="78" width="170" height="14" rx="5" fill="#0A2540" />
+  <rect x="96" y="102" width="240" height="9" rx="4" fill="#94A3B8" />
+  <rect x="572" y="78" width="132" height="32" rx="8" fill="#0A9BFF" />
+  <!-- Growth Graph Area -->
+  <rect x="96" y="138" width="388" height="278" rx="12" fill="#0A2540" />
+  <rect x="122" y="164" width="120" height="10" rx="4" fill="#94A3B8" />
+  <line x1="122" y1="364" x2="458" y2="364" stroke="#1E4268" stroke-width="1.5" />
+  <line x1="122" y1="306" x2="458" y2="306" stroke="#1E4268" stroke-dasharray="4 4" />
+  <line x1="122" y1="248" x2="458" y2="248" stroke="#1E4268" stroke-dasharray="4 4" />
+  <path d="M126 348 C178 340, 214 316, 260 288 C306 260, 354 248, 452 196 L452 364 L126 364 Z" fill="#0A9BFF" fill-opacity="0.2" />
+  <path d="M126 348 C178 340, 214 316, 260 288 C306 260, 354 248, 452 196" stroke="#0A9BFF" stroke-width="4" stroke-linecap="round" />
+  <circle cx="260" cy="288" r="6" fill="#FFFFFF" stroke="#0A9BFF" stroke-width="3" />
+  <circle cx="452" cy="196" r="7" fill="#E5202B" stroke="#FFFFFF" stroke-width="2.5" />
+  <!-- Channel Cards -->
+  <rect x="506" y="138" width="198" height="82" rx="12" fill="#F8FAFC" stroke="#E2E8F0" />
+  <circle cx="536" cy="179" r="14" fill="#0A9BFF" fill-opacity="0.16" />
+  <rect x="564" y="167" width="110" height="10" rx="4" fill="#0A2540" />
+  <rect x="564" y="185" width="76" height="8" rx="4" fill="#94A3B8" />
+
+  <rect x="506" y="236" width="198" height="82" rx="12" fill="#F8FAFC" stroke="#E2E8F0" />
+  <circle cx="536" cy="277" r="14" fill="#E5202B" fill-opacity="0.14" />
+  <rect x="564" y="265" width="110" height="10" rx="4" fill="#0A2540" />
+  <rect x="564" y="283" width="88" height="8" rx="4" fill="#94A3B8" />
+
+  <rect x="506" y="334" width="198" height="82" rx="12" fill="#F8FAFC" stroke="#E2E8F0" />
+  <circle cx="536" cy="375" r="14" fill="#0A2540" fill-opacity="0.12" />
+  <rect x="564" y="363" width="110" height="10" rx="4" fill="#0A2540" />
+  <rect x="564" y="381" width="68" height="8" rx="4" fill="#94A3B8" />
+</svg>

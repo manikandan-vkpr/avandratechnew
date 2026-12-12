@@ -1,0 +1,11 @@
+:root {
+  --brand-blue: #0A9BFF;
+  --brand-blue-hover: #0082DB;
+  --brand-red: #E5202B;
+  --brand-navy: #0A2540;
+  --brand-grey: #33475B;
+  --brand-white: #FFFFFF;
+  --brand-light: #F5F8FC;
+  --brand-border: #E2E8F0;
+  --font-brand: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}

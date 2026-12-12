@@ -1,0 +1,58 @@
+[
+  {
+    "id": "digital-marketing",
+    "title": "Digital Marketing",
+    "icon": "TrendingUp",
+    "accent": "red",
+    "description": "Grow your online presence and reach the right audience through strategic digital marketing solutions.",
+    "offerings": [
+      "Search Engine Optimization (SEO)",
+      "Social Media Marketing",
+      "Google Ads and Paid Campaigns",
+      "Content Marketing",
+      "Digital Marketing Strategy"
+    ]
+  },
+  {
+    "id": "website-development",
+    "title": "Website Development",
+    "icon": "Globe",
+    "accent": "blue",
+    "description": "Create modern, responsive, and high-performance websites that represent your brand and convert visitors into customers.",
+    "offerings": [
+      "Business Websites",
+      "Corporate Websites",
+      "Landing Pages",
+      "Responsive Web Design",
+      "Website Redesign and Optimization"
+    ]
+  },
+  {
+    "id": "ecommerce-development",
+    "title": "E-commerce Development",
+    "icon": "ShoppingBag",
+    "accent": "blue",
+    "description": "Build powerful online stores that provide seamless shopping experiences and simplify business operations.",
+    "offerings": [
+      "Custom E-commerce Development",
+      "Online Store Development",
+      "Payment Gateway Integration",
+      "Product and Order Management",
+      "Third-party API Integrations"
+    ]
+  },
+  {
+    "id": "web-application-development",
+    "title": "Web Application Development",
+    "icon": "Layers",
+    "accent": "navy",
+    "description": "Develop scalable and customized web applications to automate processes and solve real business challenges.",
+    "offerings": [
+      "Custom Business Applications",
+      "CRM and ERP Solutions",
+      "Admin Dashboards",
+      "API Development and Integration",
+      "Workflow Automation"
+    ]
+  }
+]

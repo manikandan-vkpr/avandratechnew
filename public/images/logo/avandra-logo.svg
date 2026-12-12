@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 112" fill="none" role="img" aria-label="AVANDRA TECHNOLOGIES">
+  <defs>
+    <mask id="avandra-logo-gap">
+      <rect x="-10" y="-10" width="120" height="120" fill="white" />
+      <circle cx="50" cy="50" r="9.6" fill="black" />
+    </mask>
+  </defs>
+  <g transform="translate(6, 6)">
+    <g mask="url(#avandra-logo-gap)">
+      <path d="M50 47 C33 35 32 12 46 -3 C48.5 -5.5 51.5 -5.5 54 -3 C68 12 67 35 50 47 Z" fill="#E5202B" transform="rotate(-45 50 50)" />
+      <path d="M50 47 C33 35 32 12 46 -3 C48.5 -5.5 51.5 -5.5 54 -3 C68 12 67 35 50 47 Z" fill="#0A9BFF" transform="rotate(45 50 50)" />
+      <path d="M50 47 C33 35 32 12 46 -3 C48.5 -5.5 51.5 -5.5 54 -3 C68 12 67 35 50 47 Z" fill="#E5202B" transform="rotate(135 50 50)" />
+      <path d="M50 47 C33 35 32 12 46 -3 C48.5 -5.5 51.5 -5.5 54 -3 C68 12 67 35 50 47 Z" fill="#0A9BFF" transform="rotate(-135 50 50)" />
+    </g>
+    <circle cx="50" cy="50" r="7.5" fill="#0A2540" />
+  </g>
+  <text
+    x="132"
+    y="70"
+    fill="#0A2540"
+    font-family="'Montserrat', 'Segoe UI', Arial, sans-serif"
+    font-size="60"
+    font-weight="700"
+    letter-spacing="2.5"
+  >AVANDRA</text>
+  <text
+    x="136"
+    y="101"
+    fill="#0A2540"
+    font-family="'Montserrat', 'Segoe UI', Arial, sans-serif"
+    font-size="16.8"
+    font-weight="400"
+    letter-spacing="7.6"
+  >TECHNOLOGIES</text>
+</svg>

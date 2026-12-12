@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "title": "Corporate Web Presence Platform",
+    "category": "Website Development",
+    "description": "Responsive corporate website architecture designed for fast page loads, clear service positioning, and streamlined enquiry capture.",
+    "image": "/images/projects/project-website.svg",
+    "technologies": ["React", "Tailwind CSS", "Vite", "SEO"],
+    "projectUrl": "",
+    "featured": true
+  },
+  {
+    "id": 2,
+    "title": "Modern Retail E-commerce Storefront",
+    "category": "E-commerce",
+    "description": "Full-featured online storefront with structured product catalogues, streamlined checkout flows, payment gateway integration, and order management.",
+    "image": "/images/projects/project-ecommerce.svg",
+    "technologies": ["React", "Node.js", "Stripe API", "REST API"],
+    "projectUrl": "",
+    "featured": true
+  },
+  {
+    "id": 3,
+    "title": "Operations & Workflow Management Suite",
+    "category": "Web Applications",
+    "description": "Custom web application featuring role-based admin dashboards, automated approval workflows, and integrated reporting modules.",
+    "image": "/images/projects/project-webapp.svg",
+    "technologies": ["React", "JavaScript", "REST API", "Cloud Functions"],
+    "projectUrl": "",
+    "featured": true
+  },
+  {
+    "id": 4,
+    "title": "Multi-Channel Search & Growth Campaign",
+    "category": "Digital Marketing",
+    "description": "Integrated technical SEO, structured content strategy, and targeted paid search architecture built to connect businesses with high-intent audiences.",
+    "image": "/images/projects/project-marketing.svg",
+    "technologies": ["Technical SEO", "Google Ads", "Analytics", "Content Strategy"],
+    "projectUrl": "",
+    "featured": false
+  }
+]
