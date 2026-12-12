@@ -9,7 +9,8 @@ Corporate Single Page Application (SPA) built with **React**, **Vite**, **Tailwi
 - **Frontend:** React 19, Vite, Tailwind CSS v4, Lucide Icons, Montserrat (`@fontsource/montserrat`)
 - **Content Management:** Static JSON files in `src/data/` (no database required)
 - **Backend API:** Vercel Serverless Function (`api/contact.js`)
-- **Email Delivery:** [Resend](https://resend.com)
+- **Enquiry Database:** [Supabase](https://supabase.com) (stores Contact / Quote enquiries)
+- **Email Delivery (Optional):** [Resend](https://resend.com)
 - **Hosting:** Vercel
 
 ---
@@ -18,7 +19,9 @@ Corporate Single Page Application (SPA) built with **React**, **Vite**, **Tailwi
 
 ```text
 ├── api/
-│   └── contact.js              # Vercel Serverless Function (Resend email integration)
+│   └── contact.js              # Vercel Serverless Function (Supabase storage + optional Resend email)
+├── supabase/
+│   └── schema.sql              # SQL schema to create the public.enquiries table
 ├── public/
 │   ├── images/
 │   │   ├── logo/               # Transparent PNG & SVG brand logos and icon
@@ -155,7 +158,28 @@ Add verified client testimonials to `src/data/testimonials.json`. When the array
 
 ---
 
-## Configuring Resend & Vercel Environment Variables
+## Configuring Supabase (Contact & Quote Enquiries)
+
+Static site data (`services`, `projects`, `testimonials`, `company`) stays in `src/data/*.json`, while **Get a Quote / Contact Us** submissions are saved to Supabase in `public.enquiries`.
+
+1. Create a Supabase project (or add the **Supabase** integration from your **Vercel Dashboard → Storage / Marketplace**).
+2. Open the **SQL Editor** in Supabase and run the script from `supabase/schema.sql` to create the `enquiries` table with Row Level Security enabled.
+3. In your Vercel project dashboard (**Settings → Environment Variables**), ensure these are set (auto-populated if connected via Vercel Storage):
+
+| Variable | Description | Example |
+| --- | --- | --- |
+| `SUPABASE_URL` | Your Supabase project URL | `https://xxxx.supabase.co` |
+| `SUPABASE_SERVICE_ROLE_KEY` | Service role secret key (server-side only) | `eyJhbGciOi...` |
+
+> **Security Note:** Never prefix `SUPABASE_SERVICE_ROLE_KEY` with `VITE_`. It is only read server-side inside `api/contact.js`.
+
+You can view and manage incoming enquiries anytime from **Supabase Dashboard → Table Editor → `enquiries`**.
+
+---
+
+## Configuring Resend & Vercel Environment Variables (Optional Email Alerts)
+
+If you also want email notifications delivered via Resend alongside Supabase storage:
 
 1. Create an account at [resend.com](https://resend.com) and generate an API key.
 2. Add and verify your sending domain in the Resend dashboard (required for production email delivery to arbitrary recipient addresses).
@@ -163,7 +187,7 @@ Add verified client testimonials to `src/data/testimonials.json`. When the array
 
 | Variable | Description | Example |
 | --- | --- | --- |
-| `RESEND_API_KEY` | Your Resend secret API key | `re_xxxxxxxxxxxxx` |
+| `RESEND_API_KEY` | Your Resend secret API key (optional if using Supabase only) | `re_xxxxxxxxxxxxx` |
 | `CONTACT_EMAIL` | Destination inbox for website enquiries | `admin@avandraengineering.com` |
 | `FROM_EMAIL` | Verified sender address in Resend | `Avandra Technologies <noreply@yourdomain.com>` |
 

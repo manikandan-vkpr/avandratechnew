@@ -1,3 +1,4 @@
+import { createClient } from '@supabase/supabase-js';
 import { Resend } from 'resend';
 
 const ALLOWED_SERVICES = new Set([
@@ -167,6 +168,86 @@ function buildEmailHtml({ fullName, email, phone, service, message }) {
 </html>`;
 }
 
+async function saveEnquiryToSupabase({ fullName, email, phone, service, message }) {
+  const supabaseUrl = process.env.SUPABASE_URL;
+  const supabaseKey =
+    process.env.SUPABASE_SERVICE_ROLE_KEY ||
+    process.env.SUPABASE_SECRET_KEY ||
+    process.env.SUPABASE_ANON_KEY;
+
+  if (!supabaseUrl || !supabaseKey || supabaseUrl.includes('your-project-ref')) {
+    return { configured: false, saved: false };
+  }
+
+  try {
+    const supabase = createClient(supabaseUrl, supabaseKey, {
+      auth: {
+        persistSession: false,
+        autoRefreshToken: false,
+      },
+    });
+
+    const { error } = await supabase.from('enquiries').insert({
+      full_name: fullName,
+      email,
+      phone: phone || null,
+      service,
+      message,
+    });
+
+    if (error) {
+      console.error('Supabase insert error:', error.code || error.message || 'unknown');
+      return { configured: true, saved: false };
+    }
+
+    return { configured: true, saved: true };
+  } catch (err) {
+    console.error('Supabase unexpected error:', err instanceof Error ? err.message : 'unknown');
+    return { configured: true, saved: false };
+  }
+}
+
+async function sendEnquiryEmail({ fullName, email, phone, service, message }) {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey || apiKey === 're_your_api_key_here') {
+    return { configured: false, sent: false };
+  }
+
+  const contactEmail = process.env.CONTACT_EMAIL || 'admin@avandraengineering.com';
+  const fromEmail = process.env.FROM_EMAIL || 'Avandra Technologies <onboarding@resend.dev>';
+
+  try {
+    const resend = new Resend(apiKey);
+    const { error } = await resend.emails.send({
+      from: fromEmail,
+      to: [contactEmail],
+      replyTo: email,
+      subject: `New Enquiry: ${service} — ${fullName}`,
+      html: buildEmailHtml({ fullName, email, phone, service, message }),
+      text: [
+        'New Website Enquiry — AVANDRA TECHNOLOGIES',
+        `Full Name: ${fullName}`,
+        `Email: ${email}`,
+        `Phone: ${phone || 'Not provided'}`,
+        `Service Interested In: ${service}`,
+        '',
+        'Project Details:',
+        message,
+      ].join('\n'),
+    });
+
+    if (error) {
+      console.error('Resend API returned an error:', error.name || 'unknown_error');
+      return { configured: true, sent: false };
+    }
+
+    return { configured: true, sent: true };
+  } catch (err) {
+    console.error('Resend unexpected error:', err instanceof Error ? err.message : 'unknown');
+    return { configured: true, sent: false };
+  }
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
@@ -200,54 +281,24 @@ export default async function handler(req, res) {
     });
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
-  const contactEmail = process.env.CONTACT_EMAIL || 'admin@avandraengineering.com';
-  const fromEmail = process.env.FROM_EMAIL || 'Avandra Technologies <onboarding@resend.dev>';
+  const supabaseResult = await saveEnquiryToSupabase(validation.data);
+  const emailResult = await sendEnquiryEmail(validation.data);
 
-  if (!apiKey) {
-    console.error('Contact API misconfigured: missing RESEND_API_KEY');
+  if (!supabaseResult.configured && !emailResult.configured) {
+    console.error('Contact API misconfigured: neither Supabase nor Resend credentials are set');
     return res.status(500).json({
       error: 'Our enquiry service is temporarily unavailable. Please contact us directly by email.',
     });
   }
 
-  const { fullName, email, phone, service, message } = validation.data;
-  const resend = new Resend(apiKey);
-
-  try {
-    const { error } = await resend.emails.send({
-      from: fromEmail,
-      to: [contactEmail],
-      replyTo: email,
-      subject: `New Enquiry: ${service} — ${fullName}`,
-      html: buildEmailHtml({ fullName, email, phone, service, message }),
-      text: [
-        'New Website Enquiry — AVANDRA TECHNOLOGIES',
-        `Full Name: ${fullName}`,
-        `Email: ${email}`,
-        `Phone: ${phone || 'Not provided'}`,
-        `Service Interested In: ${service}`,
-        '',
-        'Project Details:',
-        message,
-      ].join('\n'),
-    });
-
-    if (error) {
-      console.error('Resend API returned an error:', error.name || 'unknown_error');
-      return res.status(502).json({
-        error: 'We could not deliver your enquiry right now. Please try again shortly or email us directly.',
-      });
-    }
-
+  if (supabaseResult.saved || emailResult.sent) {
     return res.status(200).json({
       ok: true,
-      message: 'Thank you! Your enquiry has been sent and our team will get back to you soon.',
-    });
-  } catch (err) {
-    console.error('Contact API unexpected error:', err instanceof Error ? err.message : 'unknown');
-    return res.status(500).json({
-      error: 'Something went wrong while sending your enquiry. Please try again later.',
+      message: 'Thank you! Your enquiry has been received and our team will get back to you soon.',
     });
   }
+
+  return res.status(502).json({
+    error: 'We could not save or deliver your enquiry right now. Please try again shortly or email us directly.',
+  });
 }
